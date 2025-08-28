@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Clock & Timer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Digital Clock &amp; Timer</h1>
+
+    <!-- Clock -->
+    <section class="card" aria-labelledby="clock-heading">
+      <h2 id="clock-heading" class="sr-only">Clock</h2>
+
+      <div id="clock-time" class="time" aria-live="polite">00:00:00</div>
+
+      <div class="controls">
+        <button id="start-clock" type="button">Start</button>
+        <button id="stop-clock" type="button">Stop</button>
+        <button id="toggle-format" type="button" aria-pressed="false">Switch to 12h</button>
+      </div>
+    </section>
+
+    <!-- Timer -->
+    <section class="card" aria-labelledby="timer-heading">
+      <h2 id="timer-heading">Timer</h2>
+
+      <form id="timer-form" onsubmit="return false;">
+        <div class="form-row">
+          <label for="minutes">Minutes</label>
+          <input id="minutes" name="minutes" type="number" min="0" value="0" inputmode="numeric" />
+          <label for="seconds">Seconds</label>
+          <input id="seconds" name="seconds" type="number" min="0" max="59" value="0" inputmode="numeric" />
+        </div>
+      </form>
+
+      <div id="timer-display" class="time" aria-live="polite">00:30</div>
+
+      <div class="controls">
+        <button id="start-timer" type="button">Start</button>
+        <button id="stop-timer" type="button">Stop</button>
+        <button id="reset-timer" type="button">Reset</button>
+      </div>
+
+      <!-- beep audio (uses remote file) -->
+      <audio id="beep" preload="auto">
+        <source src="https://www.soundjay.com/button/beep-07.wav" type="audio/wav">
+      </audio>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
